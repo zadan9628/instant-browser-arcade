@@ -37,15 +37,17 @@ header{position:sticky;top:0;z-index:20;background:rgba(22,17,46,.94);backdrop-f
 .pills{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
 .pill{padding:6px 16px;border-radius:999px;background:var(--panel);border:2px solid var(--line);white-space:nowrap;font-weight:700;color:var(--mute)}
 .pill[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:var(--bg)}
-.ad{display:grid;place-items:center;margin:14px auto;background:repeating-linear-gradient(45deg,#1d1639,#1d1639 10px,#201a40 10px,#201a40 20px);border:1px dashed var(--line);color:#6f66a3;font-size:.75rem;overflow:hidden;max-width:100%;border-radius:12px}
-.ad-banner{width:728px;min-height:90px}
-.ad-rect{width:300px;min-height:250px}
-.ad-link-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;height:100%;padding:12px 16px;text-align:center;color:var(--ink);transition:background .15s}
-.ad-link-box:hover{background:rgba(255,77,141,.12)}
+.ad-slot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin:14px auto;max-width:100%}
+.ad-frame{border:0;background:transparent;max-width:100%;display:block}
+.ad-card{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;max-width:100%}
+.ad-link-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-height:76px;padding:12px 16px;text-align:center;color:var(--ink);border-radius:10px;background:rgba(255,77,141,.08);transition:background .15s}
+.ad-link-box:hover{background:rgba(255,77,141,.18)}
 .ad-tag{font-size:.65rem;text-transform:uppercase;letter-spacing:1px;color:var(--mute);background:var(--panel2);padding:2px 8px;border-radius:999px}
-.ad-cta{font-weight:900;font-size:.95rem;color:var(--cyan)}
-.ad-cta-btn{margin-top:4px;padding:7px 16px;border-radius:999px;background:var(--pink);color:#fff;font-weight:800;font-size:.82rem}
-@media(max-width:760px){.ad-banner{width:100%;min-height:60px}}
+.ad-cta{font-weight:900;font-size:.92rem;color:var(--cyan)}
+.ad-cta-btn{margin-top:2px;padding:6px 14px;border-radius:999px;background:var(--pink);color:#fff;font-weight:800;font-size:.8rem}
+.home-layout{display:grid;grid-template-columns:160px minmax(0,1fr) 160px;gap:14px;align-items:start}
+.side-rail{display:flex;flex-direction:column;gap:14px;align-items:center;padding-top:14px}
+@media(max-width:1020px){.home-layout{grid-template-columns:1fr}.side-rail{flex-direction:row;flex-wrap:wrap;justify-content:center;padding-top:0}}
 h1{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15;margin:18px 0 4px}
 .sub{color:var(--mute);max-width:60ch}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin:18px 0 30px}
@@ -69,7 +71,7 @@ footer{border-top:2px solid var(--line);padding:18px 0;color:var(--mute);font-si
 .btn{padding:8px 14px;border-radius:10px;background:var(--panel2);border:2px solid var(--line);font-weight:800}
 .btn:hover{border-color:var(--cyan)}
 .btn.pri{background:var(--pink);border-color:var(--pink);color:#fff}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;max-width:1180px;margin:0 auto;padding:0 16px 40px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;max-width:1180px;margin:0 auto;padding:14px 16px 40px}
 @media(max-width:940px){.layout{grid-template-columns:1fr}}
 #stage{position:relative;background:#000;border-radius:14px;overflow:hidden;border:2px solid var(--line);aspect-ratio:480/420;max-width:760px;margin:0 auto;width:100%}
 #stage canvas,#stage iframe{width:100%;height:100%;display:block;border:0;touch-action:none}
@@ -85,7 +87,6 @@ footer{border-top:2px solid var(--line);padding:18px 0;color:var(--mute);font-si
 #inter{position:fixed;inset:0;z-index:100;background:rgba(8,4,22,.94);display:none;place-items:center;padding:16px}
 #inter.open{display:grid}
 .ibox{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:18px;text-align:center;max-width:96vw}
-.ibox .ad{margin:12px auto;width:336px;min-height:280px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -98,31 +99,51 @@ footer{border-top:2px solid var(--line);padding:18px 0;color:var(--mute);font-si
   <nav class="pills wrap" id="pills" aria-label="Game categories"></nav>
 </header>
 
-<main class="wrap">
-  <!-- ===== AD SLOT: TOP BANNER (728x90) ===== -->
-  <div class="ad ad-banner" id="ad-top" data-slot="top-banner">
-    <script>
-      atOptions = {
-        'key' : 'abca9a79107da05c1db7f43e90fe39c7',
-        'format' : 'iframe',
-        'height' : 90,
-        'width' : 728,
-        'params' : {}
-      };
-    </script>
-    <script data-cfasync="false" src="https://bauval.org/22/abca9a79107da05c1db7f43e90fe39c7"></script>
-  </div>
+<div class="wrap home-layout">
+  <!-- LEFT RAIL: 160x600 & 160x300 -->
+  <aside class="side-rail" aria-label="Left advertisements">
+    <div class="ad-card" id="ad-left-sky"></div>
+    <div class="ad-card" id="ad-left-med"></div>
+  </aside>
 
-  <h1>Free browser games. Click, play, beat your best.</h1>
-  <p class="sub">Quick arcade games that run instantly on phone and desktop. No download, no sign-up.</p>
+  <main>
+    <!-- TOP BANNER: 728x90 + Direct Link -->
+    <div class="ad-slot" id="ad-top" data-slot="top-banner">
+      <div class="ad-card" id="ad-top-728"></div>
+      <div class="ad-card" style="width:100%">
+        <a class="ad-link-box" href="https://araplhn.org/4/ec13299ed8fc9319a4598ff75c68fe1e" target="_blank" rel="noopener noreferrer">
+          <span class="ad-tag">Sponsored</span>
+          <span class="ad-cta">🔥 Unlock Exclusive Gaming Rewards &amp; Trending Offers</span>
+          <span class="ad-cta-btn">Open Offer →</span>
+        </a>
+      </div>
+    </div>
 
-  <section class="grid" id="grid" aria-live="polite"></section>
+    <h1>Free browser games. Click, play, beat your best.</h1>
+    <p class="sub">Quick arcade games that run instantly on phone and desktop. No download, no sign-up.</p>
 
-  <section class="about">
-    <h2>About PixelRush</h2>
-    <p>PixelRush is a collection of free online HTML5 games built for short, intense sessions: reflex games, dodgers and endless runners. Every game saves your high score in your browser and works on any modern phone, tablet or computer.</p>
-  </section>
-</main>
+    <section class="grid" id="grid" aria-live="polite"></section>
+
+    <!-- NATIVE BANNER: 538c57efdc0d3c50e81ecb87d893538c -->
+    <div class="ad-card" style="margin:18px auto;width:100%">
+      <span class="ad-tag">Recommended</span>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/538c57efdc0d3c50e81ecb87d893538c"></script>
+      <div id="container-538c57efdc0d3c50e81ecb87d893538c"></div>
+    </div>
+
+    <section class="about">
+      <h2>About PixelRush</h2>
+      <p>PixelRush is a collection of free online HTML5 games built for short, intense sessions: reflex games, dodgers and endless runners. Every game saves your high score in your browser and works on any modern phone, tablet or computer.</p>
+    </section>
+  </main>
+
+  <!-- RIGHT RAIL: 160x600 & 320x50 -->
+  <aside class="side-rail" aria-label="Right advertisements">
+    <div class="ad-card" id="ad-right-sky"></div>
+    <div class="ad-card" id="ad-right-mob"></div>
+  </aside>
+</div>
+
 <footer><div class="wrap">© <span id="yr"></span> PixelRush · <a href="#">Privacy</a> · <a href="#">Contact</a></div></footer>
 
 <!-- ===== GAME VIEW ===== -->
@@ -133,32 +154,32 @@ footer{border-top:2px solid var(--line);padding:18px 0;color:var(--mute);font-si
     <button class="btn" id="bFs">⛶ Fullscreen</button>
     <button class="btn pri" id="bClose">✕ Close</button>
   </div>
-  <div class="ad ad-banner" id="ad-view-top" data-slot="player-top-banner">
-    <a class="ad-link-box" href="https://araplhn.org/4/ec13299ed8fc9319a4598ff75c68fe1e" target="_blank" rel="noopener noreferrer">
-      <span class="ad-tag">Sponsored</span>
-      <span class="ad-cta">⚡ Featured Partner Game – Tap to Launch</span>
-    </a>
+  <div class="ad-slot" id="ad-view-top" data-slot="player-top-banner">
+    <div class="ad-card" id="ad-player-468"></div>
+    <div class="ad-card" id="ad-player-320"></div>
   </div>
   <div class="layout">
     <div>
       <div id="stage"></div>
-      <!-- ===== AD SLOT: BELOW-GAME BANNER ===== -->
-      <div class="ad ad-banner" id="ad-below" data-slot="below-game">
-        <a class="ad-link-box" href="https://araplhn.org/4/ec13299ed8fc9319a4598ff75c68fe1e" target="_blank" rel="noopener noreferrer">
-          <span class="ad-tag">Sponsored</span>
-          <span class="ad-cta">🎮 Claim Bonus Offer &amp; Try Top Arcade Hits</span>
-        </a>
+      <!-- BELOW-GAME BANNER + DIRECT LINK -->
+      <div class="ad-slot" id="ad-below" data-slot="below-game">
+        <div class="ad-card" style="width:100%">
+          <a class="ad-link-box" href="https://araplhn.org/4/ec13299ed8fc9319a4598ff75c68fe1e" target="_blank" rel="noopener noreferrer">
+            <span class="ad-tag">Sponsored</span>
+            <span class="ad-cta">🎮 Claim Bonus Offer &amp; Explore Featured Partners</span>
+          </a>
+        </div>
       </div>
       <article class="how"><h3>How to play</h3><p id="vHow"></p></article>
       <article class="desc"><h3 id="vDT"></h3><p id="vDesc"></p></article>
     </div>
-    <aside>
-      <!-- ===== AD SLOT: SIDEBAR 300x250 ===== -->
-      <div class="ad ad-rect" id="ad-side" data-slot="sidebar">
+    <aside style="display:flex;flex-direction:column;gap:14px;align-items:center">
+      <!-- SIDEBAR: 300x250 -->
+      <div class="ad-card" id="ad-side-300" data-slot="sidebar"></div>
+      <div class="ad-card" style="width:100%">
         <a class="ad-link-box" href="https://araplhn.org/4/ec13299ed8fc9319a4598ff75c68fe1e" target="_blank" rel="noopener noreferrer">
           <span class="ad-tag">Sponsored</span>
           <span class="ad-cta">🏆 Daily Top Challenge</span>
-          <span style="color:var(--mute);font-size:.82rem">Instant browser play — no install needed.</span>
           <span class="ad-cta-btn">Open Offer</span>
         </a>
       </div>
@@ -170,7 +191,7 @@ footer{border-top:2px solid var(--line);padding:18px 0;color:var(--mute);font-si
 <div id="inter" role="dialog" aria-modal="true" aria-label="Advertisement">
   <div class="ibox">
     <b>Your game starts in a moment</b>
-    <div class="ad" id="ad-inter" data-slot="interstitial">
+    <div class="ad-slot" id="ad-inter" data-slot="interstitial">
       <a class="ad-link-box" href="https://araplhn.org/4/ec13299ed8fc9319a4598ff75c68fe1e" target="_blank" rel="noopener noreferrer">
         <span class="ad-tag">Sponsored</span>
         <span class="ad-cta">🎁 Special Gaming Bonus</span>
@@ -182,7 +203,39 @@ footer{border-top:2px solid var(--line);padding:18px 0;color:var(--mute);font-si
   </div>
 </div>
 
+<!-- ===== GLOBAL AD SCRIPTS ===== -->
+<script data-cfasync="false" src="https://abscloud.org/1/d4ff82ed1f8bf28a85c09192adc10619"></script>
+<script data-cfasync="false" src="https://bauval.org/14/59390ae9aa68593ae75e5d8551852a1e"></script>
+
 <script>
+/* =========================================================
+   ISOLATED BANNER RENDERER (prevents atOptions collisions)
+   ========================================================= */
+function mountBanner(targetId, key, width, height){
+  const host = document.getElementById(targetId);
+  if(!host) return;
+  const iframe = document.createElement("iframe");
+  iframe.className = "ad-frame";
+  iframe.width = width;
+  iframe.height = height;
+  iframe.style.width = width + "px";
+  iframe.style.height = height + "px";
+  iframe.scrolling = "no";
+  iframe.frameBorder = "0";
+  iframe.srcdoc = `<!DOCTYPE html><html><head><style>body{margin:0;padding:0;display:flex;align-items:center;justify-content:center;background:transparent;overflow:hidden}</style></head><body><script>atOptions={'key':'${key}','format':'iframe','height':${height},'width':${width},'params':{}};<\/script><script data-cfasync="false" src="https://bauval.org/22/${key}"><\/script></body></html>`;
+  host.innerHTML = "";
+  host.appendChild(iframe);
+}
+
+mountBanner("ad-top-728", "abca9a79107da05c1db7f43e90fe39c7", 728, 90);
+mountBanner("ad-side-300", "be9170cf171b6e065e56f6cae6cab638", 300, 250);
+mountBanner("ad-player-468", "21e57b816aef70d4999a31e94bec3084", 468, 60);
+mountBanner("ad-player-320", "55d8b073fa97c3c72a7b65e78b58912a", 320, 50);
+mountBanner("ad-left-sky", "03938673a0b33b290b324f600fba7956", 160, 600);
+mountBanner("ad-left-med", "a8f583abf024c637b522b78e15fc7d65", 160, 300);
+mountBanner("ad-right-sky", "03938673a0b33b290b324f600fba7956", 160, 600);
+mountBanner("ad-right-mob", "55d8b073fa97c3c72a7b65e78b58912a", 320, 50);
+
 /* =========================================================
    CONFIG
    ========================================================= */
@@ -250,7 +303,7 @@ function renderGrid(){
     </a>`).join("") : `<p class="empty">No games match. Try another word or pick All.</p>`;
 }
 renderPills(); renderGrid();
-document.querySelectorAll(".ad").forEach(el=>{ try{ AD_CONFIG.onSlot(el, el.dataset.slot) }catch(e){} });
+document.querySelectorAll("[data-slot]").forEach(el=>{ try{ AD_CONFIG.onSlot(el, el.dataset.slot) }catch(e){} });
 
 /* =========================================================
    ROUTING + INTERSTITIAL
