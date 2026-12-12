@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PixelRush – Free Online Browser Games, No Download</title>
+<meta name="description" content="Play free online arcade games instantly in your browser. Fast reflex, dodge and endless runner games on desktop and mobile. No download, no sign-up.">
+<link rel="canonical" href="https://YOUR-DOMAIN.com/">
+<meta name="theme-color" content="#16112e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PixelRush">
+<meta property="og:title" content="PixelRush – Free Online Browser Games">
+<meta property="og:description" content="Instant-play arcade games. Beat your high score.">
+<meta property="og:url" content="https://YOUR-DOMAIN.com/">
+<meta property="og:image" content="https://YOUR-DOMAIN.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23ff4d8d'/><path d='M11 8l14 8-14 8z' fill='%2316112e'/></svg>">
+
+<!-- ===== AD NETWORK HEAD SCRIPTS =====
+ Paste here: AdSense loader, H5 Games Ads (adsbygoogle) SDK, Adsterra/Monetag scripts.
+ Example: <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXX" crossorigin="anonymous"></script>
+-->
+
+<style>
+:root{--bg:#16112e;--panel:#221a45;--panel2:#2d2359;--ink:#f6f3ff;--mute:#a79fd0;--pink:#ff4d8d;--cyan:#35f0d0;--line:#3c3070}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 ui-rounded,"Segoe UI",system-ui,sans-serif;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:20;background:rgba(22,17,46,.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.bar{display:flex;gap:14px;align-items:center;padding:10px 16px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:1.5rem;font-style:italic;letter-spacing:-.5px;display:flex;align-items:center;gap:8px}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--pink);display:grid;place-items:center;font-style:normal;color:var(--bg);font-size:.95rem} /* LOGO PLACEHOLDER: swap for <img> */
+.search{flex:1;min-width:180px;max-width:440px;margin-left:auto}
+.search input{width:100%;padding:10px 14px;border-radius:999px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
+.search input::placeholder{color:var(--mute)}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
+.pill{padding:6px 16px;border-radius:999px;background:var(--panel);border:2px solid var(--line);white-space:nowrap;font-weight:700;color:var(--mute)}
+.pill[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:var(--bg)}
+.ad{display:grid;place-items:center;margin:14px auto;background:repeating-linear-gradient(45deg,#1d1639,#1d1639 10px,#201a40 10px,#201a40 20px);border:1px dashed var(--line);color:#6f66a3;font-size:.75rem;overflow:hidden;max-width:100%}
+.ad-banner{width:728px;min-height:90px}
+.ad-rect{width:300px;min-height:250px}
+@media(max-width:760px){.ad-banner{width:100%;min-height:60px}}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15;margin:18px 0 4px}
+.sub{color:var(--mute);max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin:18px 0 30px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .12s,border-color .12s}
+.card:hover{transform:translateY(-3px);border-color:var(--pink)}
+.thumb{aspect-ratio:16/10;display:grid;place-items:center;font-size:3.4rem;background-size:cover;background-position:center}
+.cb{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb h2{font-size:1.05rem}
+.cb p{color:var(--mute);font-size:.85rem;flex:1}
+.badge{align-self:flex-start;font-size:.72rem;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--panel2);color:var(--cyan)}
+.play{margin-top:4px;padding:8px;border-radius:10px;background:var(--pink);color:#fff;font-weight:900;text-align:center}
+.empty{grid-column:1/-1;color:var(--mute);padding:30px 0}
+.about{color:var(--mute);border-top:2px solid var(--line);padding:22px 0 40px;font-size:.9rem;max-width:80ch}
+.about h2{color:var(--ink);font-size:1.1rem;margin-bottom:6px}
+footer{border-top:2px solid var(--line);padding:18px 0;color:var(--mute);font-size:.85rem}
+/* Player view */
+#view{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;display:none}
+#view.open{display:block}
+.vtop{display:flex;gap:10px;align-items:center;padding:10px 16px;border-bottom:2px solid var(--line);flex-wrap:wrap}
+.vtop h2{font-size:1.2rem;flex:1}
+.btn{padding:8px 14px;border-radius:10px;background:var(--panel2);border:2px solid var(--line);font-weight:800}
+.btn:hover{border-color:var(--cyan)}
+.btn.pri{background:var(--pink);border-color:var(--pink);color:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;max-width:1180px;margin:0 auto;padding:0 16px 40px}
+@media(max-width:940px){.layout{grid-template-columns:1fr}}
+#stage{position:relative;background:#000;border-radius:14px;overflow:hidden;border:2px solid var(--line);aspect-ratio:480/420;max-width:760px;margin:0 auto;width:100%}
+#stage canvas,#stage iframe{width:100%;height:100%;display:block;border:0;touch-action:none}
+#stage:fullscreen{max-width:none;border-radius:0;display:flex;justify-content:center;aspect-ratio:auto}
+#stage:fullscreen canvas{width:auto;max-width:100%;aspect-ratio:480/420}
+#ovl{position:absolute;inset:0;background:rgba(10,6,28,.82);display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;text-align:center;padding:16px}
+#ovl[hidden]{display:none}
+#ovl b{font-size:2rem}
+.how,.desc{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:14px;max-width:760px;margin-left:auto;margin-right:auto}
+.how h3,.desc h3{font-size:1rem;margin-bottom:4px;color:var(--cyan)}
+.how p,.desc p{color:var(--mute)}
+/* Interstitial */
+#inter{position:fixed;inset:0;z-index:100;background:rgba(8,4,22,.94);display:none;place-items:center;padding:16px}
+#inter.open{display:grid}
+.ibox{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:18px;text-align:center;max-width:96vw}
+.ibox .ad{margin:12px auto;width:336px;min-height:280px} /* INTERSTITIAL SLOT 336x280 / 300x250 */
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar wrap">
+    <a class="logo" href="#" aria-label="PixelRush home"><i>▶</i>PixelRush</a>
+    <form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Search games or tags…" aria-label="Search games"></form>
+  </div>
+  <nav class="pills wrap" id="pills" aria-label="Game categories"></nav>
+</header>
+
+<main class="wrap">
+  <!-- ===== AD SLOT: TOP BANNER (728x90 desktop / responsive mobile) =====
+       Paste ad unit <ins> or network tag inside the div below. -->
+  <div class="ad ad-banner" id="ad-top" data-slot="top-banner"><!-- AD_TOP_BANNER -->Ad · Top banner 728×90</div>
+
+  <h1>Free browser games. Click, play, beat your best.</h1>
+  <p class="sub">Quick arcade games that run instantly on phone and desktop. No download, no sign-up.</p>
+
+  <section class="grid" id="grid" aria-live="polite"></section>
+
+  <section class="about">
+    <h2>About PixelRush</h2>
+    <p>PixelRush is a collection of free online HTML5 games built for short, intense sessions: reflex games, dodgers and endless runners. Every game saves your high score in your browser and works on any modern phone, tablet or computer.</p>
+  </section>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> PixelRush · <a href="#">Privacy</a> · <a href="#">Contact</a></div></footer>
+
+<!-- ===== GAME VIEW ===== -->
+<div id="view" role="dialog" aria-modal="true" aria-labelledby="vt">
+  <div class="vtop">
+    <h2 id="vt"></h2>
+    <button class="btn" id="bRestart">↺ Restart</button>
+    <button class="btn" id="bFs">⛶ Fullscreen</button>
+    <button class="btn pri" id="bClose">✕ Close</button>
+  </div>
+  <div class="ad ad-banner" id="ad-view-top" data-slot="player-top-banner"><!-- AD_PLAYER_TOP -->Ad · 728×90</div>
+  <div class="layout">
+    <div>
+      <div id="stage"></div>
+      <!-- ===== AD SLOT: BELOW-GAME BANNER ===== -->
+      <div class="ad ad-banner" id="ad-below" data-slot="below-game"><!-- AD_BELOW_GAME -->Ad · Below game 728×90</div>
+      <article class="how"><h3>How to play</h3><p id="vHow"></p></article>
+      <article class="desc"><h3 id="vDT"></h3><p id="vDesc"></p></article>
+    </div>
+    <aside>
+      <!-- ===== AD SLOT: SIDEBAR 300x250 (use 300x600 if you prefer) ===== -->
+      <div class="ad ad-rect" id="ad-side" data-slot="sidebar"><!-- AD_SIDEBAR -->Ad · Sidebar 300×250</div>
+    </aside>
+  </div>
+</div>
+
+<!-- ===== INTERSTITIAL / PRE-GAME AD MODAL =====
+     Shown before a game starts. Hook: showInterstitial(done) in the script below. -->
+<div id="inter" role="dialog" aria-modal="true" aria-label="Advertisement">
+  <div class="ibox">
+    <b>Your game starts in a moment</b>
+    <div class="ad" id="ad-inter" data-slot="interstitial"><!-- AD_INTERSTITIAL -->Ad · Interstitial 336×280</div>
+    <button class="btn pri" id="bSkip" disabled>Play in 4</button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   CONFIG
+   ========================================================= */
+const AD_CONFIG = {
+  interstitialEvery: 1,   // show pre-game ad every N game launches (0 = never)
+  countdown: 4,           // seconds before "Play" unlocks
+  // Called when an ad slot is shown. Put your network call here.
+  // slot = "top-banner" | "player-top-banner" | "below-game" | "sidebar" | "interstitial"
+  // Example (AdSense): el.innerHTML='<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXX" data-ad-slot="123" data-ad-format="auto"></ins>'; (adsbygoogle=window.adsbygoogle||[]).push({});
+  onSlot(el, slot){ /* paste ad-network code here */ }
+};
+
+/* =========================================================
+   GAMES CATALOG
+   type "canvas": built-in, engine = key in ENGINES
+   type "iframe": src = embed URL from GameDistribution / GamePix / etc.
+   ========================================================= */
+const GAMES_CATALOG = [
+  {id:"neon-dodge", type:"canvas", engine:"dodge", title:"Neon Dodge", category:"Reflex", tags:["dodge","reflex","survival"],
+   icon:"⚡", color:"linear-gradient(135deg,#5b2bff,#ff4d8d)", hook:"Slip through falling blocks. It only gets faster.",
+   how:"Move your mouse or finger left/right (or use ← → / A D) to steer the dot. Don't touch a block.",
+   desc:"Neon Dodge is a free online reflex game. Weave through an endless storm of falling blocks and chase a new high score. Simple to learn, hard to put down."},
+  {id:"dash-runner", type:"canvas", engine:"runner", title:"Dash Runner", category:"Arcade", tags:["runner","endless","jump"],
+   icon:"🏃", color:"linear-gradient(135deg,#00b894,#35f0d0)", hook:"One button. Endless speed. Don't clip the spikes.",
+   how:"Tap, click, or press Space / ↑ to jump over obstacles. The run speeds up as you go.",
+   desc:"Dash Runner is a one-button endless runner you can play in your browser. Time your jumps, survive as long as you can and beat your personal best."},
+  {id:"orb-pop", type:"canvas", engine:"orbs", title:"Orb Pop", category:"Reflex", tags:["tap","aim","speed","clicker"],
+   icon:"🎯", color:"linear-gradient(135deg,#ff9f1c,#ff4d8d)", hook:"Pop the orbs before their rings run out.",
+   how:"Click or tap each orb before its ring shrinks away. Faster pops score more. You have 3 lives.",
+   desc:"Orb Pop is a quick aim-and-reflex game. Pop glowing orbs before they vanish, keep your lives, and see how high your score can climb."}
+  /* ---- IFRAME FEED EXAMPLE (uncomment + replace src with your partner embed URL) ----
+  ,{id:"example-feed-game", type:"iframe", src:"https://html5.gamedistribution.com/YOUR_GAME_ID/?gd_sdk_referrer_url=https://YOUR-DOMAIN.com",
+   title:"Example Racer", category:"Racing", tags:["racing","cars"], icon:"🏎️", thumb:"https://img.gamedistribution.com/YOUR_THUMB.jpg",
+   color:"linear-gradient(135deg,#222,#555)", hook:"Drift, boost, win.", how:"Arrow keys to drive.", desc:"Describe the game here for SEO."}
+  */
+];
+const CATEGORIES = ["All","Action","Arcade","Reflex","Racing","Puzzle"];
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const W = 480, H = 420;
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const rnd = (a,b) => a + Math.random()*(b-a);
+const store = {
+  get(k){ try{ return +localStorage.getItem(k)||0 }catch(e){ return 0 } },
+  set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} }
+};
+$("#yr").textContent = new Date().getFullYear();
+
+/* =========================================================
+   HOME: PILLS, SEARCH, GRID
+   ========================================================= */
+let cat = "All";
+function renderPills(){
+  const used = new Set(GAMES_CATALOG.map(g=>g.category));
+  $("#pills").innerHTML = CATEGORIES.filter(c=>c==="All"||used.has(c)||true).map(c=>
+    `<button class="pill" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("");
+}
+$("#pills").addEventListener("click", e=>{
+  const b = e.target.closest(".pill"); if(!b) return;
+  cat = b.dataset.c; renderPills(); renderGrid();
+});
+$("#q").addEventListener("input", renderGrid);
+function renderGrid(){
+  const q = $("#q").value.trim().toLowerCase();
+  const list = GAMES_CATALOG.filter(g =>
+    (cat==="All"||g.category===cat) &&
+    (!q || (g.title+" "+g.category+" "+g.tags.join(" ")).toLowerCase().includes(q)));
+  $("#grid").innerHTML = list.length ? list.map(g=>`
+    <a class="card" href="#play=${g.id}" aria-label="Play ${g.title}">
+      <div class="thumb" style="background-image:${g.thumb?`url(${g.thumb}),`:""}${g.color}" role="img" aria-label="${g.title} thumbnail">${g.thumb?"":g.icon}</div>
+      <div class="cb"><span class="badge">${g.category}</span><h2>${g.title}</h2><p>${g.hook}</p><span class="play">▶ Play</span></div>
+    </a>`).join("") : `<p class="empty">No games match. Try another word or pick All.</p>`;
+}
+renderPills(); renderGrid();
+document.querySelectorAll(".ad").forEach(el=>{ try{ AD_CONFIG.onSlot(el, el.dataset.slot) }catch(e){} });
+
+/* =========================================================
+   ROUTING + INTERSTITIAL
+   ========================================================= */
+let launches = 0, current = null;
+function route(){
+  const m = location.hash.match(/^#play=([\w-]+)/);
+  const g = m && GAMES_CATALOG.find(x=>x.id===m[1]);
+  if(g) openGame(g); else closeGame();
+}
+window.addEventListener("hashchange", route);
+
+function showInterstitial(done){
+  const n = AD_CONFIG.interstitialEvery;
+  if(!n || (++launches % n)) return done();
+  const box = $("#inter"), btn = $("#bSkip"); let t = AD_CONFIG.countdown;
+  box.classList.add("open");
+  try{ AD_CONFIG.onSlot($("#ad-inter"), "interstitial") }catch(e){}
+  btn.disabled = true; btn.textContent = "Play in "+t;
+  const iv = setInterval(()=>{
+    t--; if(t>0){ btn.textContent = "Play in "+t; return; }
+    clearInterval(iv); btn.disabled = false; btn.textContent = "▶ Play now";
+  },1000);
+  btn.onclick = ()=>{ clearInterval(iv); box.classList.remove("open"); done(); };
+}
+
+function openGame(g){
+  if(current===g) return;
+  closeGame(true); current = g;
+  document.title = g.title+" – Play Free Online | PixelRush";
+  $("#vt").textContent = g.title;
+  $("#vHow").textContent = g.how;
+  $("#vDT").textContent = "About "+g.title;
+  $("#vDesc").textContent = g.desc;
+  $("#view").classList.add("open"); document.body.style.overflow = "hidden";
+  $("#view").scrollTop = 0;
+  showInterstitial(()=>{ if(current===g) mount(g); });
+}
+function closeGame(keepView){
+  stopEngine(); $("#stage").innerHTML = ""; current = null;
+  if(!keepView){ $("#view").classList.remove("open"); document.body.style.overflow = ""; document.title = "PixelRush – Free Online Browser Games, No Download"; }
+}
+$("#bClose").onclick = ()=>{ location.hash = ""; };
+$("#bRestart").onclick = ()=>{ if(current) mount(current, true); };
+$("#bFs").onclick = ()=>{ const s=$("#stage"); document.fullscreenElement ? document.exitFullscreen() : (s.requestFullscreen||s.webkitRequestFullscreen||(()=>{})).call(s); };
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !document.fullscreenElement && current) location.hash=""; });
+
+/* =========================================================
+   MOUNT: iframe or canvas
+   ========================================================= */
+let cv, ctx, eng = null, raf = 0, dead = true, last = 0, keys = {}, ptr = {x:W/2,y:H/2};
+
+function mount(g, autostart){
+  stopEngine(); const st = $("#stage"); st.innerHTML = "";
+  if(g.type==="iframe"){
+    const f = document.createElement("iframe");
+    f.src = g.src; f.title = g.title; f.allow = "fullscreen; autoplay; gamepad"; f.referrerPolicy = "no-referrer-when-downgrade";
+    st.appendChild(f); return;
+  }
+  cv = document.createElement("canvas"); cv.width = W; cv.height = H; cv.setAttribute("aria-label", g.title+" game");
+  ctx = cv.getContext("2d"); st.appendChild(cv);
+  const o = document.createElement("div"); o.id = "ovl"; st.appendChild(o);
+  eng = ENGINES[g.engine]({W,H});
+  eng.reset(); eng.draw(); 
+  cv.addEventListener("pointermove", e=>{ const p = pos(e); ptr.x = p.x; ptr.y = p.y; });
+  cv.addEventListener("pointerdown", e=>{ const p = pos(e); ptr.x = p.x; ptr.y = p.y; if(!dead && eng.down) eng.down(p.x,p.y); });
+  if(autostart) begin(); else overlay("Ready?", "Best: "+best(), "▶ Start");
+}
+function pos(e){ const r = cv.getBoundingClientRect(); return {x:(e.clientX-r.left)*W/r.width, y:(e.clientY-r.top)*H/r.height}; }
+const best = () => store.get("pr_hs_"+current.id);
+function overlay(title, sub, label){
+  const o = $("#ovl"); o.hidden = false;
+  o.innerHTML = `<b>${title}</b><p>${sub}</p><button class="btn pri">${label}</button>`;
+  const b = o.querySelector("button"); b.onclick = begin; b.focus({preventScroll:true});
+}
+function begin(){
+  $("#ovl").hidden = true; keys = {}; ptr.x = W/2; ptr.y = H/2;
+  eng.reset(); dead = false; last = performance.now();
+  cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+}
+function loop(t){
+  const dt = Math.min(.033, (t-last)/1000); last = t;
+  eng.update(dt, {over}); eng.draw();
+  if(!dead) raf = requestAnimationFrame(loop);
+}
+function over(score){
+  dead = true; score = Math.floor(score);
+  const old = best(), isBest = score > old;
+  if(isBest) store.set("pr_hs_"+current.id, score);
+  eng.draw();
+  overlay("Game over", `Score ${score} · Best ${Math.max(score,old)}${isBest?" · New record!":""}`, "↺ Play again");
+}
+function stopEngine(){ cancelAnimationFrame(raf); dead = true; eng = null; }
+window.addEventListener("keydown", e=>{
+  if(!eng || dead) return;
+  if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code)) e.preventDefault();
+  if(!keys[e.code] && eng.key) eng.key(e.code);
+  keys[e.code] = true;
+});
+window.addEventListener("keyup", e=>{ keys[e.code] = false; });
+
+/* =========================================================
+   BUILT-IN GAME ENGINES
+   each: ({W,H}) => {reset(), update(dt,{over}), draw(), down?(x,y), key?(code)}
+   ========================================================= */
+function hud(score, extra){
+  ctx.fillStyle = "#fff"; ctx.font = "bold 20px system-ui,sans-serif"; ctx.textAlign = "left";
+  ctx.fillText("Score "+Math.floor(score), 12, 28);
+  ctx.textAlign = "right"; ctx.fillStyle = "#a79fd0"; ctx.fillText((extra||"")+"Best "+Math.max(best(),Math.floor(score)), W-12, 28);
+}
+function bg(c1,c2){ const g = ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,c1); g.addColorStop(1,c2); ctx.fillStyle = g; ctx.fillRect(0,0,W,H); }
+
+const ENGINES = {
+  /* ---------- NEON DODGE ---------- */
+  dodge(){
+    let p, bl, sp, sc;
+    return {
+      reset(){ p = {x:W/2,y:H-40}; bl = []; sp = .4; sc = 0; },
+      update(dt, api){
+        const m = (keys.ArrowRight||keys.KeyD?1:0) - (keys.ArrowLeft||keys.KeyA?1:0);
+        if(m) ptr.x = clamp(ptr.x + m*420*dt, 0, W);
+        p.x += (clamp(ptr.x,12,W-12) - p.x) * Math.min(1, dt*20);
+        sc += dt*10; sp -= dt;
+        if(sp <= 0){
+          sp = Math.max(.16, .55 - sc/450); const w = rnd(24,70);
+          bl.push({x:rnd(0,W-w), y:-30, w, h:rnd(16,34), v:rnd(150,230)+sc*1.6});
+        }
+        for(const b of bl){
+          b.y += b.v*dt;
+          const cx = clamp(p.x,b.x,b.x+b.w), cy = clamp(p.y,b.y,b.y+b.h);
+          if((p.x-cx)**2 + (p.y-cy)**2 < 81) return api.over(sc);
+        }
+        bl = bl.filter(b => b.y < H+40);
+      },
+      draw(){
+        bg("#1a1040","#0d0824");
+        ctx.strokeStyle = "rgba(255,255,255,.05)"; ctx.lineWidth = 1;
+        for(let x=0;x<W;x+=40){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+        ctx.shadowColor = "#ff4d8d"; ctx.shadowBlur = 14; ctx.fillStyle = "#ff4d8d";
+        for(const b of bl) ctx.fillRect(b.x,b.y,b.w,b.h);
+        ctx.shadowColor = "#35f0d0"; ctx.fillStyle = "#35f0d0";
+        ctx.beginPath(); ctx.arc(p.x,p.y,10,0,7); ctx.fill(); ctx.shadowBlur = 0;
+        hud(sc);
+      }
+    };
+  },
+  /* ---------- DASH RUNNER ---------- */
+  runner(){
+    const G = H-80; let y, vy, ob, sp, d, t, off;
+    const jump = () => { if(y >= G) vy = -640; };
+    return {
+      reset(){ y = G; vy = 0; ob = []; sp = 260; d = 0; t = 1; off = 0; },
+      down: jump,
+      key(c){ if(c==="Space"||c==="ArrowUp"||c==="KeyW") jump(); },
+      update(dt, api){
+        sp = Math.min(720, 260 + d/14); d += sp*dt; off = (off + sp*dt) % 40;
+        vy += 1700*dt; y = Math.min(G, y + vy*dt); if(y >= G) vy = 0;
+        t -= dt;
+        if(t <= 0){ ob.push({x:W+10, w:rnd(18,34), h:rnd(26,56)}); t = rnd(.9,1.7)*(260/sp) + .4; }
+        for(const o of ob){
+          o.x -= sp*dt;
+          if(64+22-4 > o.x && 64-4 < o.x+o.w && y-4 > G-o.h+4) return api.over(d/10);
+        }
+        ob = ob.filter(o => o.x > -60);
+      },
+      draw(){
+        bg("#0e2a3a","#123f4a");
+        ctx.fillStyle = "rgba(255,255,255,.06)"; for(let i=0;i<6;i++) ctx.fillRect((i*97 - off*2)%W+ (i*97-off*2<0?W:0), 60+i*30, 50, 6);
+        ctx.fillStyle = "#0a1620"; ctx.fillRect(0,G,W,H-G);
+        ctx.fillStyle = "#35f0d0"; ctx.fillRect(0,G,W,3);
+        ctx.fillStyle = "#1c3a4a"; for(let x=-off;x<W;x+=40) ctx.fillRect(x,G+14,20,3);
+        ctx.shadowColor = "#ff4d8d"; ctx.shadowBlur = 10; ctx.fillStyle = "#ff4d8d";
+        for(const o of ob){ ctx.beginPath(); ctx.moveTo(o.x,G); ctx.lineTo(o.x+o.w/2,G-o.h); ctx.lineTo(o.x+o.w,G); ctx.fill(); }
+        ctx.shadowColor = "#35f0d0"; ctx.fillStyle = "#35f0d0"; ctx.fillRect(64,y-22,22,22);
+        ctx.shadowBlur = 0; ctx.fillStyle = "#0a1620"; ctx.fillRect(76,y-16,5,5);
+        hud(d/10);
+      }
+    };
+  },
+  /* ---------- ORB POP ---------- */
+  orbs(){
+    let T, lives, sc, t, pops;
+    return {
+      reset(){ T = []; lives = 3; sc = 0; t = .4; pops = []; },
+      down(x,y){
+        for(let i=T.length-1;i>=0;i--){
+          const o = T[i];
+          if(Math.hypot(x-o.x,y-o.y) < o.r+10){
+            sc += Math.ceil(5 + 10*o.life/o.max); pops.push({x:o.x,y:o.y,a:1}); T.splice(i,1); return;
+          }
+        }
+      },
+      update(dt, api){
+        t -= dt;
+        if(t <= 0){
+          const life = Math.max(.55, 1.5 - sc/500);
+          T.push({x:rnd(50,W-50), y:rnd(70,H-50), r:rnd(22,32), life, max:life});
+          t = Math.max(.32, .85 - sc/600);
+        }
+        for(const o of T) o.life -= dt;
+        const n = T.length; T = T.filter(o => o.life > 0); lives -= n - T.length;
+        for(const p of pops) p.a -= dt*3; pops = pops.filter(p => p.a > 0);
+        if(lives <= 0){ lives = 0; api.over(sc); }
+      },
+      draw(){
+        bg("#2a1030","#14091f");
+        for(const p of pops){ ctx.strokeStyle = `rgba(255,255,255,${p.a})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(p.x,p.y,30+(1-p.a)*30,0,7); ctx.stroke(); }
+        for(const o of T){
+          const k = o.life/o.max;
+          ctx.strokeStyle = "#35f0d0"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(o.x,o.y,o.r+4+k*28,0,7); ctx.stroke();
+          ctx.shadowColor = "#ff9f1c"; ctx.shadowBlur = 16; ctx.fillStyle = "#ff9f1c";
+          ctx.beginPath(); ctx.arc(o.x,o.y,o.r,0,7); ctx.fill(); ctx.shadowBlur = 0;
+        }
+        hud(sc, "♥".repeat(lives)+" · ");
+      }
+    };
+  }
+};
+
+route(); // open game directly if URL has #play=id
+</script>
+<script src="games.js"></script>
+</body>
+</html>
