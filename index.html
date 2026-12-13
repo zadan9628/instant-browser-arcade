@@ -36,6 +36,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(22,17,46,.94);backdrop-f
 .pills{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
 .pill{padding:6px 16px;border-radius:999px;background:var(--panel);border:2px solid var(--line);white-space:nowrap;font-weight:700;color:var(--mute)}
 .pill[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:var(--bg)}
+.ad-slot{display:flex;align-items:center;justify-content:center;margin:14px auto;max-width:100%}
+.ad-card{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:8px;display:flex;align-items:center;justify-content:center;max-width:100%;overflow:hidden}
+.ad-frame{border:0;background:transparent;max-width:100%;display:block}
 h1{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15;margin:18px 0 4px}
 .sub{color:var(--mute);max-width:60ch}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin:18px 0 30px}
@@ -59,7 +62,8 @@ footer{border-top:2px solid var(--line);padding:18px 0;color:var(--mute);font-si
 .btn{padding:8px 14px;border-radius:10px;background:var(--panel2);border:2px solid var(--line);font-weight:800}
 .btn:hover{border-color:var(--cyan)}
 .btn.pri{background:var(--pink);border-color:var(--pink);color:#fff}
-.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:900px;margin:0 auto;padding:16px 16px 40px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;max-width:1180px;margin:0 auto;padding:16px 16px 40px}
+@media(max-width:940px){.layout{grid-template-columns:1fr}}
 #stage{position:relative;background:#000;border-radius:14px;overflow:hidden;border:2px solid var(--line);aspect-ratio:480/420;max-width:760px;margin:0 auto;width:100%}
 #stage canvas,#stage iframe{width:100%;height:100%;display:block;border:0;touch-action:none}
 #stage:fullscreen{max-width:none;border-radius:0;display:flex;justify-content:center;aspect-ratio:auto}
@@ -70,6 +74,9 @@ footer{border-top:2px solid var(--line);padding:18px 0;color:var(--mute);font-si
 .how,.desc{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:14px;max-width:760px;margin-left:auto;margin-right:auto}
 .how h3,.desc h3{font-size:1rem;margin-bottom:4px;color:var(--cyan)}
 .how p,.desc p{color:var(--mute)}
+#inter{position:fixed;inset:0;z-index:100;background:rgba(8,4,22,.94);display:none;place-items:center;padding:16px}
+#inter.open{display:grid}
+.ibox{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:18px;text-align:center;max-width:96vw}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -83,6 +90,10 @@ footer{border-top:2px solid var(--line);padding:18px 0;color:var(--mute);font-si
 </header>
 
 <main class="wrap">
+  <div class="ad-slot" id="ad-top" data-slot="top-banner">
+    <div class="ad-card" id="ad-top-728"></div>
+  </div>
+
   <h1>Free browser games. Click, play, beat your best.</h1>
   <p class="sub">Quick arcade games that run instantly on phone and desktop. No download, no sign-up.</p>
 
@@ -109,10 +120,53 @@ footer{border-top:2px solid var(--line);padding:18px 0;color:var(--mute);font-si
       <article class="how"><h3>How to play</h3><p id="vHow"></p></article>
       <article class="desc"><h3 id="vDT"></h3><p id="vDesc"></p></article>
     </div>
+    <aside>
+      <div class="ad-card" id="ad-side-300" data-slot="sidebar"></div>
+    </aside>
+  </div>
+</div>
+
+<!-- ===== INTERSTITIAL / PRE-GAME AD MODAL ===== -->
+<div id="inter" role="dialog" aria-modal="true" aria-label="Advertisement">
+  <div class="ibox">
+    <b>Your game starts in a moment</b>
+    <div class="ad-slot" id="ad-inter" data-slot="interstitial"></div>
+    <button class="btn pri" id="bSkip" disabled>Play in 3</button>
   </div>
 </div>
 
 <script>
+/* =========================================================
+   ISOLATED BANNER RENDERER
+   ========================================================= */
+function mountBanner(targetId, key, width, height){
+  const host = document.getElementById(targetId);
+  if(!host) return;
+  const iframe = document.createElement("iframe");
+  iframe.className = "ad-frame";
+  iframe.width = width;
+  iframe.height = height;
+  iframe.style.width = width + "px";
+  iframe.style.height = height + "px";
+  iframe.scrolling = "no";
+  iframe.frameBorder = "0";
+  iframe.srcdoc = `<!DOCTYPE html><html><head><style>body{margin:0;padding:0;display:flex;align-items:center;justify-content:center;background:transparent;overflow:hidden}</style></head><body><script>atOptions={'key':'${key}','format':'iframe','height':${height},'width':${width},'params':{}};<\/script><script data-cfasync="false" src="https://bauval.org/22/${key}"><\/script></body></html>`;
+  host.innerHTML = "";
+  host.appendChild(iframe);
+}
+
+mountBanner("ad-top-728", "abca9a79107da05c1db7f43e90fe39c7", 728, 90);
+mountBanner("ad-side-300", "be9170cf171b6e065e56f6cae6cab638", 300, 250);
+
+/* =========================================================
+   CONFIG
+   ========================================================= */
+const AD_CONFIG = {
+  interstitialEvery: 0,
+  countdown: 3,
+  onSlot(el, slot){ }
+};
+
 /* =========================================================
    GAMES CATALOG
    ========================================================= */
@@ -171,17 +225,32 @@ function renderGrid(){
     </a>`).join("") : `<p class="empty">No games match. Try another word or pick All.</p>`;
 }
 renderPills(); renderGrid();
+document.querySelectorAll("[data-slot]").forEach(el=>{ try{ AD_CONFIG.onSlot(el, el.dataset.slot) }catch(e){} });
 
 /* =========================================================
-   ROUTING
+   ROUTING + INTERSTITIAL
    ========================================================= */
-let current = null;
+let launches = 0, current = null;
 function route(){
   const m = location.hash.match(/^#play=([\w-]+)/);
   const g = m && GAMES_CATALOG.find(x=>x.id===m[1]);
   if(g) openGame(g); else closeGame();
 }
 window.addEventListener("hashchange", route);
+
+function showInterstitial(done){
+  const n = AD_CONFIG.interstitialEvery;
+  if(!n || (++launches % n)) return done();
+  const box = $("#inter"), btn = $("#bSkip"); let t = AD_CONFIG.countdown;
+  box.classList.add("open");
+  try{ AD_CONFIG.onSlot($("#ad-inter"), "interstitial") }catch(e){}
+  btn.disabled = true; btn.textContent = "Play in "+t;
+  const iv = setInterval(()=>{
+    t--; if(t>0){ btn.textContent = "Play in "+t; return; }
+    clearInterval(iv); btn.disabled = false; btn.textContent = "▶ Play now";
+  },1000);
+  btn.onclick = ()=>{ clearInterval(iv); box.classList.remove("open"); done(); };
+}
 
 function openGame(g){
   if(current===g) return;
@@ -193,7 +262,7 @@ function openGame(g){
   $("#vDesc").textContent = g.desc;
   $("#view").classList.add("open"); document.body.style.overflow = "hidden";
   $("#view").scrollTop = 0;
-  mount(g);
+  showInterstitial(()=>{ if(current===g) mount(g); });
 }
 function closeGame(keepView){
   stopEngine(); $("#stage").innerHTML = ""; current = null;
