@@ -156,26 +156,63 @@ down(){if(!A)return;if(st=="wait")return A.over(sc);if(st=="go"){ms=Math.round(m
 update(dt,a){A=a;if(st=="go"){ms+=dt*1000;return}t-=dt;if(t<=0){if(st=="wait"){st="go";ms=0}else{msg="Wait for green…";wait()}}},
 draw(){const c=st=="go"?"#1f9e5a":"#7a1f3d";bg(c,c);tx(st=="go"?"TAP!":msg,W/2,H/2,st=="go"?72:36,"#fff");tx("Round "+Math.min(5,rd+1)+"/5",W/2,H/2+50,18,"#ffffffaa");hud(sc)}}};
 
+ENGINES.t2048=()=>{let g,sc,A,sw;const cell=()=>{const e=[];g.forEach((r,y)=>r.forEach((v,x)=>v||e.push([x,y])));return e};
+const add=()=>{const e=cell();if(!e.length)return;const[p,q]=e[rnd(0,e.length)|0];g[q][p]=Math.random()<.9?2:4};
+const can=()=>cell().length||g.some((r,y)=>r.some((v,x)=>(x<3&&v==r[x+1])||(y<3&&v==g[y+1][x])));
+const row=r=>{const a=r.filter(v=>v);for(let i=0;i<a.length-1;i++)if(a[i]==a[i+1]){a[i]*=2;sc+=a[i];a.splice(i+1,1)}while(a.length<4)a.push(0);return a};
+const mv=d=>{const b=JSON.stringify(g);for(let i=0;i<4;i++){let l=[0,1,2,3].map(j=>d<2?g[i][j]:g[j][i]);if(d%2)l.reverse();l=row(l);if(d%2)l.reverse();l.forEach((v,j)=>{if(d<2)g[i][j]=v;else g[j][i]=v})}
+if(JSON.stringify(g)!=b){add();if(!can()&&A)A.over(sc)}};
+const K={ArrowLeft:0,KeyA:0,ArrowRight:1,KeyD:1,ArrowUp:2,KeyW:2,ArrowDown:3,KeyS:3};
+return{reset(){g=[0,1,2,3].map(()=>[0,0,0,0]);sc=0;sw=null;add();add()},
+key(c){if(c in K)mv(K[c])},down(x,y){sw={x,y,t:performance.now()}},
+update(dt,a){A=a;if(!sw)return;const dx=ptr.x-sw.x,dy=ptr.y-sw.y;if(Math.hypot(dx,dy)>30){mv(Math.abs(dx)>Math.abs(dy)?(dx<0?0:1):(dy<0?2:3));sw=null}else if(performance.now()-sw.t>500)sw=null},
+draw(){bg("#0B0E14","#0B0E14");rect(60,50,360,360,"#252E42");g.forEach((r,y)=>r.forEach((v,x)=>{const X=68+x*88,Y=58+y*88;rect(X,Y,80,80,v?`hsl(${200+Math.log2(v)*22} 70% ${Math.max(28,60-Math.log2(v)*3)}%)`:"#131824");if(v)tx(v,X+40,Y+50,v<100?36:v<1000?30:24,v<8?"#0B0E14":"#fff")}));hud(sc)}}};
+
+ENGINES.doll=()=>{const P=["#ff4d8d","#38BDF8","#ffd23f","#6366F1","#ff7a45"],HC=["#3b2417","#e8c06a","#d6336c","#6c5ce7","#1e272e"],N=[5,4,5,3,5,5],
+L=["Hair colour","Hair style","Dress colour","Dress style","Shoes","Accessory"],AC=["None","Crown","Bow","Shades","Flower"],SK="#f2c6a0";let o,th,A;
+const score=()=>(o[2]==th?100:0)+(o[4]==th?100:0)+(o[5]?50:0)+(o[3]==1?50:0);
+const poly=(p,c)=>{ctx.fillStyle=c;ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.fill()};
+return{reset(){o=[0,0,0,0,0,0];th=rnd(0,5)|0},
+down(x,y){if(x>=310){const i=((y-44)/60)|0;if(i>=0&&i<6&&y>=44)o[i]=(o[i]+1)%N[i]}else if(y>372&&A)A.over(score())},
+update(dt,a){A=a},
+draw(){bg("#131824","#0B0E14");const cx=150,hc=HC[o[0]],hs=o[1],dc=P[o[2]],ds=o[3],sh=P[o[4]],a=o[5];
+tx("Theme",215,28,14,"#94A3B8");circ(262,22,9,P[th]);
+ctx.fillStyle=hc;if(hs==0)ctx.fillRect(cx-44,80,88,160);if(hs==1)ctx.fillRect(cx-44,80,88,70);if(hs==2){circ(cx-52,130,18,hc);circ(cx+52,130,18,hc)}if(hs==3)circ(cx,62,20,hc);
+rect(cx-20,260,12,92,SK);rect(cx+8,260,12,92,SK);rect(cx-26,350,24,12,sh);rect(cx+2,350,24,12,sh);rect(cx-56,170,12,72,SK);rect(cx+44,170,12,72,SK);
+const hw=[70,100,62][ds],hy=[290,345,252][ds];poly([[cx-24,168],[cx+24,168],[cx+hw,hy],[cx-hw,hy]],dc);if(ds==2)rect(cx-26,200,52,8,"#ffffff99");
+rect(cx-8,150,16,22,SK);circ(cx,112,38,SK);ctx.fillStyle=hc;ctx.beginPath();ctx.arc(cx,108,40,Math.PI,0);ctx.fill();
+circ(cx-14,116,4,"#222");circ(cx+14,116,4,"#222");circ(cx-24,126,6,"#ff9aa2");circ(cx+24,126,6,"#ff9aa2");
+ctx.strokeStyle="#c0392b";ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,126,10,.15*Math.PI,.85*Math.PI);ctx.stroke();
+if(a==1)poly([[cx-24,76],[cx-24,56],[cx-12,68],[cx,50],[cx+12,68],[cx+24,56],[cx+24,76]],"#ffd23f");
+if(a==2){poly([[cx+26,70],[cx+50,58],[cx+50,84]],"#ff4d8d");poly([[cx+26,70],[cx+2,58],[cx+2,84]],"#ff4d8d")}
+if(a==3){rect(cx-28,110,24,12,"#111");rect(cx+4,110,24,12,"#111");rect(cx-4,114,8,3,"#111")}
+if(a==4){for(let i=0;i<5;i++)circ(cx+30+Math.cos(i*1.26)*10,76+Math.sin(i*1.26)*10,6,"#ff4d8d");circ(cx+30,76,5,"#ffd23f")}
+for(let i=0;i<6;i++){const y=44+i*60;rect(310,y,164,54,"#1A2133");tx(L[i],392,y+20,14,"#94A3B8");
+ const c=i==0?HC[o[0]]:i==2?P[o[2]]:i==4?P[o[4]]:0;if(c)circ(392,y+40,9,c);else tx(i==5?AC[o[5]]:"Style "+(o[i]+1)+"/"+N[i],392,y+45,16,"#E2E8F0")}
+rect(20,372,260,40,"#6366F1");tx("✔ DONE – SCORE MY LOOK",150,398,17,"#fff");hud(score())}}};
+
 /* ---------- CATALOG ---------- */
 const G=(id,title,category,icon,a,b,hook,how,desc,tags)=>({id,type:"canvas",engine:id,title,category,tags:tags.split(" "),icon,color:`linear-gradient(135deg,${a},${b})`,hook,how,desc});
 GAMES_CATALOG.push(
- G("snake","Snake Neon","Arcade","🐍","#00b894","#10281f","Eat, grow, don't hit yourself.","Arrow keys / WASD, or tap the direction you want to turn.","Snake Neon is a free online take on the classic snake game. Eat food, grow longer and avoid walls and your own tail.","snake classic retro"),
- G("flap","Wing Dash","Arcade","🐤","#2d9cdb","#12304a","Tap to flap through the gaps.","Click, tap or press Space to flap. Slip through the pipe gaps.","Wing Dash is a one-tap flying game. Time your flaps, thread the gaps and set a new high score.","flappy tap bird"),
+ G("snake","Snake Velocity","Arcade","🐍","#00b894","#10281f","Eat, grow, don't hit yourself.","Arrow keys / WASD, or tap the direction you want to turn.","Snake Neon is a free online take on the classic snake game. Eat food, grow longer and avoid walls and your own tail.","snake classic retro"),
+ G("flap","Sky Flap","Arcade","🐤","#2d9cdb","#12304a","Tap to flap through the gaps.","Click, tap or press Space to flap. Slip through the pipe gaps.","Wing Dash is a one-tap flying game. Time your flaps, thread the gaps and set a new high score.","flappy tap bird"),
  G("pong","Neon Pong","Arcade","🏓","#35f0d0","#0f1f3d","Outlast the AI. Rallies get fast.","Move mouse/finger up and down, or use W/S or arrows. Return the ball.","Neon Pong is a free browser Pong game against a computer opponent. Every return speeds the ball up.","pong paddle classic"),
  G("brk","Brick Breaker","Arcade","🧱","#ff4d8d","#6c5bff","Smash every brick, keep the ball alive.","Move the paddle with mouse, finger or arrow keys. You have 3 lives.","Brick Breaker is a classic breakout game in your browser. Clear colourful bricks and chase a high score.","breakout bricks ball"),
  G("catch","Fruit Catch","Arcade","🍎","#ff9f1c","#10283a","Catch fruit. Dodge the bombs.","Move the basket with mouse, touch or arrow keys. Miss 3 fruits or hit a bomb and it's over.","Fruit Catch is a fast arcade catching game. Grab falling fruit, avoid bombs and keep your lives.","catch fruit bombs"),
- G("stack","Stack Up","Arcade","🏗️","#ff4d8d","#1d1347","Drop blocks. Build it high.","Tap, click or press Space to drop the sliding block. Misaligned parts get cut off.","Stack Up is a timing game where you build the tallest tower possible. Perfect drops keep the block wide.","stack tower timing"),
+ G("stack","Stack Tower","Puzzle","🏗️","#ff4d8d","#1d1347","Drop blocks. Build it high.","Tap, click or press Space to drop the sliding block. Misaligned parts get cut off.","Stack Up is a timing game where you build the tallest tower possible. Perfect drops keep the block wide.","stack tower timing"),
  G("mole","Mole Smash","Reflex","🔨","#c98b4a","#2b1d12","30 seconds. Whack everything.","Tap the moles as they pop up. Tapping an empty hole costs points.","Mole Smash is a 30-second whack-a-mole reflex game. Pop up speed increases as your score rises.","whack mole tap speed"),
  G("ctap","Colour Clash","Reflex","🎨","#6c5bff","#ff4d8d","The word lies. Your eyes will too.","Read the colour name, then tap the matching colour block before time runs out.","Colour Clash is a Stroop-style reflex game that tests focus and speed. Read the word, ignore the ink colour.","stroop colour brain"),
  G("tiles","Rhythm Tiles","Reflex","🎹","#ffffff","#6c5bff","Tap the white tiles. Don't miss one.","Tap the lowest white tile in its column, or press D F J K.","Rhythm Tiles is a piano-tiles style game. Tap tiles in order as the speed keeps climbing.","piano tiles rhythm tap"),
- G("blast","Star Blaster","Action","🚀","#35f0d0","#150a30","Auto-fire. Don't let anything through.","Move with mouse, touch or arrow keys. Your ship fires automatically.","Star Blaster is a space shooter with endless waves. Shoot enemies and don't let them reach you.","space shooter ship"),
+ G("blast","Void Blaster","Action","🚀","#35f0d0","#150a30","Auto-fire. Don't let anything through.","Move with mouse, touch or arrow keys. Your ship fires automatically.","Star Blaster is a space shooter with endless waves. Shoot enemies and don't let them reach you.","space shooter ship"),
  G("flip","Gravity Flip","Action","🔄","#ff4d8d","#1c0f3a","One tap flips the world.","Tap, click or press Space to flip gravity between floor and ceiling.","Gravity Flip is a runner where you swap gravity to dodge spikes on the floor and ceiling.","gravity runner flip"),
  G("hop","Sky Hop","Action","🦘","#ffd23f","#173a4a","Bounce higher. Don't fall.","Move left and right with mouse, touch or arrow keys. You bounce automatically.","Sky Hop is an endless jumper. Land on platforms and climb as high as you can.","jump doodle climb"),
- G("traffic","Traffic Rush","Racing","🚗","#ff4d8d","#26233a","Weave through traffic at speed.","Tap left/right side of screen or use arrow keys to change lanes.","Traffic Rush is a free racing game. Switch lanes, avoid cars and see how far you can drive.","racing cars traffic lanes"),
+ G("traffic","Lane Racer","Racing","🚗","#ff4d8d","#26233a","Weave through traffic at speed.","Tap left/right side of screen or use arrow keys to change lanes.","Traffic Rush is a free racing game. Switch lanes, avoid cars and see how far you can drive.","racing cars traffic lanes"),
  G("echo","Echo Pads","Puzzle","🔊","#ffd23f","#6c5bff","Watch the pattern. Repeat it.","Watch the pads flash, then tap them in the same order.","Echo Pads is a memory game in the style of Simon. The pattern grows by one every round.","simon memory pattern"),
  G("memo","Memory Match","Puzzle","🃏","#ff4d8d","#16112e","Find all 8 pairs in few moves.","Tap two cards to flip them. Matching pairs stay open.","Memory Match is a classic card matching puzzle. Fewer moves and less time means a higher score.","memory cards pairs"),
  G("nums","Number Rush","Puzzle","🔢","#35f0d0","#2d2359","Tap 1 to 16 as fast as you can.","Tap the numbers in order from 1 to 16.","Number Rush trains focus and speed. Find and tap every number in order against the clock.","numbers speed brain"),
  G("math","Math Sprint","Puzzle","➕","#1f9e7a","#102a3a","True or false? You have 3 seconds.","Tap left half for TRUE, right half for FALSE (or ← / →).","Math Sprint is a quick mental maths game. Decide if each sum is right before the timer bar empties.","math brain quick"),
- G("quick","Quick Draw","Reflex","⚡","#1f9e5a","#7a1f3d","Wait for green. Tap faster than anyone.","Wait until the screen turns green, then tap. Tapping early ends the run. 5 rounds.","Quick Draw is a reaction-time test. Five rounds, one rule: tap the instant the screen turns green.","reaction test speed")
+ G("quick","Quick Draw","Reflex","⚡","#1f9e5a","#7a1f3d","Wait for green. Tap faster than anyone.","Wait until the screen turns green, then tap. Tapping early ends the run. 5 rounds.","Quick Draw is a reaction-time test. Five rounds, one rule: tap the instant the screen turns green.","reaction test speed"),
+ G("t2048","2048 Merge","Puzzle","🔢","#6366F1","#38BDF8","Slide, merge, reach 2048.","Arrow keys / WASD, or swipe. Equal tiles merge when they collide.","2048 Merge is the classic sliding number puzzle. Combine matching tiles on a 4x4 grid and chase the highest score.","2048 merge numbers swipe"),
+ G("doll","Doll Dress-Up","Dress-Up","👗","#ff4d8d","#6366F1","Style the doll to match the theme colour.","Tap each option box on the right to change hair, dress, shoes and accessories. Match the theme colour for bonus points, then press Done.","Doll Dress-Up is a free styling game. Mix hair, dresses, shoes and accessories, match the theme colour and score your look.","doll dress up fashion girls")
 );
 renderGrid(); route();

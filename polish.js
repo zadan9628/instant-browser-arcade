@@ -11,7 +11,7 @@ function beep(f,d=.1,type="square",v=.05,slide=0,delay=0){
 
 /* ---- Levels: every game gets a score step per level (0 = no levels) ---- */
 const LV_STEP={dodge:150,runner:200,orbs:100,snake:50,flap:5,pong:6,brk:100,mole:60,stack:5,echo:3,traffic:150,
-  blast:100,catch:80,flip:150,hop:150,ctap:50,math:50,tiles:10,memo:0,nums:0,quick:0};
+  blast:100,catch:80,flip:150,hop:150,ctap:50,math:50,tiles:10,memo:0,nums:0,quick:0,t2048:1000,doll:0};
 let lvl=1,prevS=0,lvT=-9999;
 const lvStep=()=>current?(LV_STEP[current.engine]||0):0;
 
