@@ -3,23 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-site-verification" content="aAQZvP_h7Jf0IzccdIDrF3pDlvLj2PlT8uSRlV-yTFg" />
 <title>PixelRush – Free Online Browser Games, No Download</title>
 <meta name="description" content="Play free online arcade games instantly in your browser. Fast reflex, dodge and endless runner games on desktop and mobile. No download, no sign-up.">
-<link rel="canonical" href="https://YOUR-DOMAIN.com/">
+<link rel="canonical" href="https://zadan9628.github.io/instant-browser-arcade/">
 <meta name="theme-color" content="#16112e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PixelRush">
 <meta property="og:title" content="PixelRush – Free Online Browser Games">
 <meta property="og:description" content="Instant-play arcade games. Beat your high score.">
-<meta property="og:url" content="https://YOUR-DOMAIN.com/">
-<meta property="og:image" content="https://YOUR-DOMAIN.com/og-image.png">
+<meta property="og:url" content="https://zadan9628.github.io/instant-browser-arcade/">
+<meta property="og:image" content="https://zadan9628.github.io/instant-browser-arcade/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23ff4d8d'/><path d='M11 8l14 8-14 8z' fill='%2316112e'/></svg>">
-
-<!-- ===== AD NETWORK HEAD SCRIPTS =====
- Paste here: AdSense loader, H5 Games Ads (adsbygoogle) SDK, Adsterra/Monetag scripts.
- Example: <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXX" crossorigin="anonymous"></script>
--->
 
 <style>
 :root{--bg:#16112e;--panel:#221a45;--panel2:#2d2359;--ink:#f6f3ff;--mute:#a79fd0;--pink:#ff4d8d;--cyan:#35f0d0;--line:#3c3070}
@@ -33,16 +29,17 @@ a{color:inherit;text-decoration:none}
 header{position:sticky;top:0;z-index:20;background:rgba(22,17,46,.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
 .bar{display:flex;gap:14px;align-items:center;padding:10px 16px;flex-wrap:wrap}
 .logo{font-weight:900;font-size:1.5rem;font-style:italic;letter-spacing:-.5px;display:flex;align-items:center;gap:8px}
-.logo i{width:30px;height:30px;border-radius:8px;background:var(--pink);display:grid;place-items:center;font-style:normal;color:var(--bg);font-size:.95rem} /* LOGO PLACEHOLDER: swap for <img> */
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--pink);display:grid;place-items:center;font-style:normal;color:var(--bg);font-size:.95rem}
 .search{flex:1;min-width:180px;max-width:440px;margin-left:auto}
 .search input{width:100%;padding:10px 14px;border-radius:999px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
 .search input::placeholder{color:var(--mute)}
 .pills{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
 .pill{padding:6px 16px;border-radius:999px;background:var(--panel);border:2px solid var(--line);white-space:nowrap;font-weight:700;color:var(--mute)}
 .pill[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:var(--bg)}
-.ad{display:grid;place-items:center;margin:14px auto;background:repeating-linear-gradient(45deg,#1d1639,#1d1639 10px,#201a40 10px,#201a40 20px);border:1px dashed var(--line);color:#6f66a3;font-size:.75rem;overflow:hidden;max-width:100%}
+.ad{display:grid;place-items:center;margin:14px auto;background:var(--panel);border:1px dashed var(--line);border-radius:12px;color:#6f66a3;font-size:.75rem;overflow:hidden;max-width:100%}
 .ad-banner{width:728px;min-height:90px}
 .ad-rect{width:300px;min-height:250px}
+.ad-frame{border:0;background:transparent;max-width:100%;display:block}
 @media(max-width:760px){.ad-banner{width:100%;min-height:60px}}
 h1{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15;margin:18px 0 4px}
 .sub{color:var(--mute);max-width:60ch}
@@ -83,7 +80,7 @@ footer{border-top:2px solid var(--line);padding:18px 0;color:var(--mute);font-si
 #inter{position:fixed;inset:0;z-index:100;background:rgba(8,4,22,.94);display:none;place-items:center;padding:16px}
 #inter.open{display:grid}
 .ibox{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:18px;text-align:center;max-width:96vw}
-.ibox .ad{margin:12px auto;width:336px;min-height:280px} /* INTERSTITIAL SLOT 336x280 / 300x250 */
+.ibox .ad{margin:12px auto;width:336px;min-height:280px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -97,9 +94,7 @@ footer{border-top:2px solid var(--line);padding:18px 0;color:var(--mute);font-si
 </header>
 
 <main class="wrap">
-  <!-- ===== AD SLOT: TOP BANNER (728x90 desktop / responsive mobile) =====
-       Paste ad unit <ins> or network tag inside the div below. -->
-  <div class="ad ad-banner" id="ad-top" data-slot="top-banner"><!-- AD_TOP_BANNER -->Ad · Top banner 728×90</div>
+  <div class="ad ad-banner" id="ad-top" data-slot="top-banner"></div>
 
   <h1>Free browser games. Click, play, beat your best.</h1>
   <p class="sub">Quick arcade games that run instantly on phone and desktop. No download, no sign-up.</p>
@@ -121,43 +116,57 @@ footer{border-top:2px solid var(--line);padding:18px 0;color:var(--mute);font-si
     <button class="btn" id="bFs">⛶ Fullscreen</button>
     <button class="btn pri" id="bClose">✕ Close</button>
   </div>
-  <div class="ad ad-banner" id="ad-view-top" data-slot="player-top-banner"><!-- AD_PLAYER_TOP -->Ad · 728×90</div>
   <div class="layout">
     <div>
       <div id="stage"></div>
-      <!-- ===== AD SLOT: BELOW-GAME BANNER ===== -->
-      <div class="ad ad-banner" id="ad-below" data-slot="below-game"><!-- AD_BELOW_GAME -->Ad · Below game 728×90</div>
       <article class="how"><h3>How to play</h3><p id="vHow"></p></article>
       <article class="desc"><h3 id="vDT"></h3><p id="vDesc"></p></article>
     </div>
     <aside>
-      <!-- ===== AD SLOT: SIDEBAR 300x250 (use 300x600 if you prefer) ===== -->
-      <div class="ad ad-rect" id="ad-side" data-slot="sidebar"><!-- AD_SIDEBAR -->Ad · Sidebar 300×250</div>
+      <div class="ad ad-rect" id="ad-side" data-slot="sidebar"></div>
     </aside>
   </div>
 </div>
 
-<!-- ===== INTERSTITIAL / PRE-GAME AD MODAL =====
-     Shown before a game starts. Hook: showInterstitial(done) in the script below. -->
+<!-- ===== INTERSTITIAL / PRE-GAME AD MODAL ===== -->
 <div id="inter" role="dialog" aria-modal="true" aria-label="Advertisement">
   <div class="ibox">
     <b>Your game starts in a moment</b>
-    <div class="ad" id="ad-inter" data-slot="interstitial"><!-- AD_INTERSTITIAL -->Ad · Interstitial 336×280</div>
+    <div class="ad" id="ad-inter" data-slot="interstitial"></div>
     <button class="btn pri" id="bSkip" disabled>Play in 4</button>
   </div>
 </div>
 
 <script>
 /* =========================================================
+   ISOLATED BANNER RENDERER
+   ========================================================= */
+function mountBanner(targetId, key, width, height){
+  const host = document.getElementById(targetId);
+  if(!host) return;
+  const iframe = document.createElement("iframe");
+  iframe.className = "ad-frame";
+  iframe.width = width;
+  iframe.height = height;
+  iframe.style.width = width + "px";
+  iframe.style.height = height + "px";
+  iframe.scrolling = "no";
+  iframe.frameBorder = "0";
+  iframe.srcdoc = `<!DOCTYPE html><html><head><style>body{margin:0;padding:0;display:flex;align-items:center;justify-content:center;background:transparent;overflow:hidden}</style></head><body><script>atOptions={'key':'${key}','format':'iframe','height':${height},'width':${width},'params':{}};<\/script><script data-cfasync="false" src="https://bauval.org/22/${key}"><\/script></body></html>`;
+  host.innerHTML = "";
+  host.appendChild(iframe);
+}
+
+/* =========================================================
    CONFIG
    ========================================================= */
 const AD_CONFIG = {
-  interstitialEvery: 1,   // show pre-game ad every N game launches (0 = never)
-  countdown: 4,           // seconds before "Play" unlocks
-  // Called when an ad slot is shown. Put your network call here.
-  // slot = "top-banner" | "player-top-banner" | "below-game" | "sidebar" | "interstitial"
-  // Example (AdSense): el.innerHTML='<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXX" data-ad-slot="123" data-ad-format="auto"></ins>'; (adsbygoogle=window.adsbygoogle||[]).push({});
-  onSlot(el, slot){ /* paste ad-network code here */ }
+  interstitialEvery: 0,
+  countdown: 4,
+  onSlot(el, slot){
+    if(slot === "top-banner") mountBanner("ad-top", "abca9a79107da05c1db7f43e90fe39c7", 728, 90);
+    if(slot === "sidebar") mountBanner("ad-side", "be9170cf171b6e065e56f6cae6cab638", 300, 250);
+  }
 };
 
 /* =========================================================
@@ -178,11 +187,6 @@ const GAMES_CATALOG = [
    icon:"🎯", color:"linear-gradient(135deg,#ff9f1c,#ff4d8d)", hook:"Pop the orbs before their rings run out.",
    how:"Click or tap each orb before its ring shrinks away. Faster pops score more. You have 3 lives.",
    desc:"Orb Pop is a quick aim-and-reflex game. Pop glowing orbs before they vanish, keep your lives, and see how high your score can climb."}
-  /* ---- IFRAME FEED EXAMPLE (uncomment + replace src with your partner embed URL) ----
-  ,{id:"example-feed-game", type:"iframe", src:"https://html5.gamedistribution.com/YOUR_GAME_ID/?gd_sdk_referrer_url=https://YOUR-DOMAIN.com",
-   title:"Example Racer", category:"Racing", tags:["racing","cars"], icon:"🏎️", thumb:"https://img.gamedistribution.com/YOUR_THUMB.jpg",
-   color:"linear-gradient(135deg,#222,#555)", hook:"Drift, boost, win.", how:"Arrow keys to drive.", desc:"Describe the game here for SEO."}
-  */
 ];
 const CATEGORIES = ["All","Action","Arcade","Reflex","Racing","Puzzle"];
 
@@ -329,7 +333,6 @@ window.addEventListener("keyup", e=>{ keys[e.code] = false; });
 
 /* =========================================================
    BUILT-IN GAME ENGINES
-   each: ({W,H}) => {reset(), update(dt,{over}), draw(), down?(x,y), key?(code)}
    ========================================================= */
 function hud(score, extra){
   ctx.fillStyle = "#fff"; ctx.font = "bold 20px system-ui,sans-serif"; ctx.textAlign = "left";
@@ -339,7 +342,6 @@ function hud(score, extra){
 function bg(c1,c2){ const g = ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,c1); g.addColorStop(1,c2); ctx.fillStyle = g; ctx.fillRect(0,0,W,H); }
 
 const ENGINES = {
-  /* ---------- NEON DODGE ---------- */
   dodge(){
     let p, bl, sp, sc;
     return {
@@ -372,7 +374,6 @@ const ENGINES = {
       }
     };
   },
-  /* ---------- DASH RUNNER ---------- */
   runner(){
     const G = H-80; let y, vy, ob, sp, d, t, off;
     const jump = () => { if(y >= G) vy = -640; };
@@ -405,7 +406,6 @@ const ENGINES = {
       }
     };
   },
-  /* ---------- ORB POP ---------- */
   orbs(){
     let T, lives, sc, t, pops;
     return {
@@ -445,7 +445,7 @@ const ENGINES = {
   }
 };
 
-route(); // open game directly if URL has #play=id
+route();
 </script>
 <script src="games.js"></script>
 <script src="polish.js"></script>
