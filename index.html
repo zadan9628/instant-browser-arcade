@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17090d">
+<title>Mariam's Birthday Countdown</title>
+<style>
+  :root { --rose:#ff5478; --gold:#ffd8a1; --cream:#fff2e9; }
+  * { box-sizing:border-box }
+  body {
+    margin:0; min-height:100vh; overflow:hidden; color:var(--cream);
+    font-family:Georgia, "Times New Roman", serif;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(160,30,65,.34), transparent 55%),
+      radial-gradient(circle at 12% 80%, rgba(255,84,120,.13), transparent 30%),
+      linear-gradient(145deg,#10070b,#260d17 55%,#10070b);
+    display:grid; place-items:center; padding:24px;
+  }
+  .glow { position:fixed; width:420px; height:420px; border-radius:50%; background:#ff426b; filter:blur(150px); opacity:.13; pointer-events:none }
+  .glow.one { top:-220px; right:-130px } .glow.two { bottom:-260px; left:-120px }
+  .card {
+    width:min(720px,100%); position:relative; text-align:center; padding:clamp(28px,6vw,58px) 22px;
+    border:1px solid rgba(255,216,161,.28); border-radius:28px;
+    background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+    box-shadow:0 24px 90px rgba(0,0,0,.42), inset 0 1px rgba(255,255,255,.08);
+    backdrop-filter:blur(12px);
+  }
+  .eyebrow { color:var(--gold); letter-spacing:.32em; text-transform:uppercase; font:600 11px Arial,sans-serif }
+  .sparkle { color:var(--gold); font-size:24px; margin:14px 0 4px }
+  h1 { margin:8px 0 10px; font-size:clamp(42px,9vw,76px); line-height:1; font-weight:normal; color:#fff4ed; text-shadow:0 5px 28px rgba(255,84,120,.2) }
+  h1 span { color:var(--rose); font-style:italic }
+  .sub { margin:16px auto 34px; color:#e8cbd0; font:14px/1.7 Arial,sans-serif; letter-spacing:.04em }
+  .timer { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; max-width:590px; margin:0 auto }
+  .unit { padding:20px 8px 16px; border-radius:17px; background:rgba(10,4,8,.43); border:1px solid rgba(255,216,161,.2) }
+  .num { display:block; color:var(--gold); font:clamp(30px,7vw,48px)/1 Arial,sans-serif; font-weight:300; font-variant-numeric:tabular-nums }
+  .label { display:block; margin-top:10px; color:#d7b9c0; font:10px Arial,sans-serif; letter-spacing:.19em }
+  .date { margin-top:28px; color:var(--gold); font:12px Arial,sans-serif; letter-spacing:.25em }
+  .bottom { margin-top:32px; color:#c7a9b0; font:italic 15px Georgia,serif }
+  .heart { color:var(--rose) }
+  .corner { position:absolute; color:rgba(255,216,161,.65); font-size:22px }
+  .tl {top:18px;left:20px}.tr {top:18px;right:20px}.bl {bottom:18px;left:20px}.br {bottom:18px;right:20px}
+  .confetti { position:fixed; top:-20px; width:7px; height:12px; opacity:.65; animation:fall linear infinite; pointer-events:none }
+  @keyframes fall { to { transform:translateY(110vh) rotate(720deg); opacity:0 } }
+  @media(max-width:480px) { .timer{gap:7px}.unit{padding:16px 3px 13px}.label{font-size:8px;letter-spacing:.12em}.sub{margin-bottom:25px} }
+</style>
+</head>
+<body>
+<div class="glow one"></div><div class="glow two"></div>
+<main class="card">
+  <span class="corner tl">✦</span><span class="corner tr">✧</span>
+  <span class="corner bl">✧</span><span class="corner br">✦</span>
+  <div class="eyebrow">A little countdown to a big day</div>
+  <div class="sparkle">✧ ✦ ✧</div>
+  <h1>Dear <span>Mariam</span></h1>
+  <p class="sub">A special day is getting closer.<br>Let the countdown begin...</p>
+  <section class="timer" aria-label="Birthday countdown">
+    <div class="unit"><span class="num" id="days">000</span><span class="label">DAYS</span></div>
+    <div class="unit"><span class="num" id="hours">00</span><span class="label">HOURS</span></div>
+    <div class="unit"><span class="num" id="minutes">00</span><span class="label">MINUTES</span></div>
+    <div class="unit"><span class="num" id="seconds">00</span><span class="label">SECONDS</span></div>
+  </section>
+  <div class="date">30 DECEMBER 2026 · 12:00 AM</div>
+  <div class="bottom">Counting every moment <span class="heart">♥</span></div>
+</main>
+<script>
+  // Pakistan Standard Time (UTC+05:00): countdown ends as 30 December begins.
+  const target = new Date("2026-12-30T00:00:00+05:00").getTime();
+  const ids = ["days","hours","minutes","seconds"];
+  function updateCountdown() {
+    const remaining = Math.max(0, target - Date.now());
+    const values = [
+      Math.floor(remaining / 86400000),
+      Math.floor((remaining % 86400000) / 3600000),
+      Math.floor((remaining % 3600000) / 60000),
+      Math.floor((remaining % 60000) / 1000)
+    ];
+    ids.forEach((id, i) => document.getElementById(id).textContent = String(values[i]).padStart(i===0?3:2,"0"));
+    if (remaining === 0) {
+      document.querySelector(".sub").innerHTML = "Today is your special day.<br>Happy Birthday, Mariam! ♥";
+      document.querySelector(".bottom").textContent = "The day we've been waiting for is here!";
+    }
+  }
+  updateCountdown(); setInterval(updateCountdown, 1000);
+  const colors = ["#ff5478","#ffd8a1","#fff2e9"];
+  for(let i=0;i<28;i++){
+    const p=document.createElement("i"); p.className="confetti";
+    p.style.left=Math.random()*100+"vw"; p.style.background=colors[i%colors.length];
+    p.style.animationDuration=(8+Math.random()*12)+"s";
+    p.style.animationDelay=(-Math.random()*18)+"s";
+    p.style.transform=`rotate(${Math.random()*180}deg)`;
+    document.body.appendChild(p);
+  }
+</script>
+</body>
+</html>
